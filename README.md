@@ -1,47 +1,35 @@
-# Theoretical principles for deep learning: scribed lecture notes
+# IFT 6169: Theoretical principles for deep learning, public notes
 
-LaTeX sources of the scribed lecture notes for **IFT 6169 (formerly IFT 6085), Theoretical principles for deep learning**, a graduate class at Université de Montréal and Mila taught by [Ioannis Mitliagkas](https://mitliagkas.github.io/).
+Lecture notes for **IFT 6169 (formerly IFT 6085)**, a graduate class at Université de Montréal and Mila taught by [Ioannis Mitliagkas](https://mitliagkas.github.io/).
 
-The compiled PDFs, the syllabus and the readings are on the class page: **https://mitliagkas.github.io/ift6169-2023/**
+The class page, syllabus and compiled PDFs are on the website:
 
-## About the class
+- Winter 2027: https://mitliagkas.github.io/ift6169-2027/
+- Winter 2023 (last edition of the original class): https://mitliagkas.github.io/ift6169-2023/
 
-Deep learning works remarkably well, but theory lags behind practice. The class goes over recent work that tries to answer questions such as:
+This repository holds the **LaTeX sources of the notes that are published**. Work in progress, code and evaluations live in a private repository.
 
-- Why can we reliably optimize non-convex objectives?
-- How expressive are our architectures?
-- Why do large models generalize from far fewer examples than classical learning theory deems sufficient?
+## Layout
 
-Before each new result, the class introduces the tools it needs from optimization, statistics, information theory and statistical mechanics. The notes were written by students, who scribed the lectures in the 2018 to 2021 editions. Each file credits its scribes by year.
+| Folder | What it is | Status |
+|---|---|---|
+| `archive-2023/` | Scribed notes from the 2018-2021 editions, as published in 2023 | Frozen. Typo fixes only; never rename files. |
+| `2027/` | Notes for the Winter 2027 edition, one folder per session | Receives lectures once they are ready to publish |
 
-Winter 2023 is the last edition of the original class, and these notes are frozen at that version. The class is offered again, with new material, in Winter 2027.
+Each edition keeps its own folder. New material never overwrites an earlier edition.
 
-## What is here
+## Building
 
-- `Lecture NN - <topic>/`: one folder per lecture, with the `.tex` source and its `images/`.
-- `Refs/`: the BibTeX files, one per lecture.
-- `utils/macros.tex`: shared macros.
+Each lecture folder builds on its own. See [`archive-2023/README-2023.md`](archive-2023/README-2023.md) for the 2023 notes and [`2027/README.md`](2027/README.md) for the new ones. CI builds every `2027/*/` folder containing a `main.tex` on each push and attaches the PDFs to the run.
 
-Topics covered: convex analysis and gradient descent, smooth and strongly convex optimization, black-box models and lower bounds, Polyak momentum and Nesterov acceleration, SGD, statistical learning theory, PAC-Bayes bounds, stability and generalization, expressivity and universal approximation, random kitchen sinks, the numerics of GANs, and reinforcement learning.
+## Getting notes onto the website
 
-## Building a lecture
-
-From inside the lecture's folder:
-
-```bash
-cd "Lecture 06 - Nesterov's Accelerated Gradient, SGD"
-pdflatex main_lec6.tex
-bibtex main_lec6
-pdflatex main_lec6.tex
-pdflatex main_lec6.tex
-```
-
-Any recent TeX Live or MacTeX works. Lectures 5 and 7 also need the `doublestroke` and `bbm` packages (`tlmgr install doublestroke bbm bbm-macros`), which a full MacTeX install already includes. Known LaTeX errors that remain in some lectures are tracked in [#8](../../issues/8).
-
-## Acknowledgements
-
-Thanks to [Jose Gallego-Posada](https://gallego-posada.github.io/), former TA of the class, who first assembled the existing notes in this repository.
+The website is a separate repository, [`mitliagkas/mitliagkas.github.io`](https://github.com/mitliagkas/mitliagkas.github.io), and its edition folders are frozen once published. PDFs go there by pull request, never by direct push, so each publication is reviewed.
 
 ## Contributing
 
-Corrections are welcome through pull requests (typos, errors in derivations, broken references). Please keep each PR to one lecture where possible. If you scribed or corrected a lecture, add your name to its scribe list under the right year.
+Corrections are welcome as pull requests, one lecture per PR where possible. Open the PR against **this** repository, not the 2021 upstream this repository was forked from. If you scribed or corrected a lecture, add your name to its scribe list under the right year.
+
+## Acknowledgements
+
+Thanks to [Jose Gallego-Posada](https://gallego-posada.github.io/), former TA of the class, who first assembled the existing notes (originally [IFT6085---H2021---Scribed-notes](https://github.com/gallego-posada/IFT6085---H2021---Scribed-notes)). The 2018-2021 notes were written by students who scribed the lectures; each file credits its scribes.

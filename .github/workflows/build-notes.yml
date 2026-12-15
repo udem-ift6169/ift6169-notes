@@ -1,0 +1,41 @@
+name: Build notes
+
+on:
+  push:
+    paths: ["2027/**", ".github/workflows/build-notes.yml"]
+  pull_request:
+    paths: ["2027/**", ".github/workflows/build-notes.yml"]
+  workflow_dispatch:
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    outputs:
+      targets: ${{ steps.find.outputs.targets }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: find
+        run: |
+          targets=$(ls -d 2027/*/ 2>/dev/null | sed 's#/$##' | while read d; do [ -f "$d/main.tex" ] && echo "$d"; done | jq -R . | jq -sc .)
+          echo "targets=${targets:-[]}" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: discover
+    if: needs.discover.outputs.targets != '[]'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        target: ${{ fromJson(needs.discover.outputs.targets) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build ${{ matrix.target }}
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: main.tex
+          working_directory: ${{ matrix.target }}
+          latexmk_use_xelatex: false
+      - uses: actions/upload-artifact@v4
+        with:
+          name: notes-${{ strategy.job-index }}
+          path: ${{ matrix.target }}/main.pdf
