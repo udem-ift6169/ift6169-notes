@@ -178,7 +178,7 @@ In this lecture, we will show that for a broad class of models, which includes g
 	\end{tabular}
 	}
 \caption{
-    Upper bounds on the convergence rates for various function classes. Note that $D_1 := \left\lVert{\vx^{(1)} - \vx^*\right\rVert}_2$.
+    Upper bounds on the convergence rates for various function classes. Note that $D_1 := \left\lVert\vx^{(1)} - \vx^*\right\rVert_2$.
 }
 \label{tab:upper_bounds}
 \end{table}
@@ -630,7 +630,7 @@ Plugging this into the expression of gradient above, we get the gradient corresp
 \[
     \vg^{(1)}
     =
-    \left.\nabla f(\vx)\right{\Big\lvert}_{\vx = \vx^{(1)}} 
+    \left.\nabla f(\vx)\right\rvert_{\vx = \vx^{(1)}} 
     = 
     -{\alpha (\kappa-1) \over 4} 
     \ve^{(1)} 
@@ -668,7 +668,7 @@ Now, we evaluate the gradient at $\vx^{(2)}$ as follows:
 \[
     \vg^{(2)}
     =
-    \left.\nabla f(\vx)\right{\Big\lvert}_{\vx = \vx^{(2)}} 
+    \left.\nabla f(\vx)\right\rvert_{\vx = \vx^{(2)}} 
     = 
     -\frac{\alpha\left(\kappa - 1\right)}{4}
     \left(
@@ -794,7 +794,7 @@ The only thing that remains is to understand the rate of growth of the summation
 % 	\end{split}
 % \end{equation}
 
-We know that $\vx^\ast$ is the optimal point of $\alpha-$strongly convex function $f$ and thus, we must have $\left.f\left(\vx\right)\right\Big\rvert_{\vx = \vx^\ast} = \mathbf{0}$.
+We know that $\vx^\ast$ is the optimal point of $\alpha-$strongly convex function $f$ and thus, we must have $\left.f\left(\vx\right)\right\rvert_{\vx = \vx^\ast} = \mathbf{0}$.
 Using the previously evaluated expression for $\nabla f$, we get the following:
 \begin{align*}
     &\nabla f\left(\vx^\ast\right) 
