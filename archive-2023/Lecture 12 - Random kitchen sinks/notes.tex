@@ -211,7 +211,7 @@ The upper bound in the main theorem can be decomposed in a standard way into two
 Before going further, we introduce the following lemma which will be helpful later on to prove the bound on the approximation error. It which states that the average bounded vectors in Hilbert space concentrates towards its expectation in the Hilbert norm exponentially fast.
 
 \begin{lemma}
-    (Taken from Lemma 4 in \citep{NIPS2008_3495}) Let $\ \mathbf{X} = \{x_1, \dots, x_K\}$ be i.i.d. random variables in a ball \mathcal{H} of radius M centered around the origin in a Hilbert space. Denote their average by $\ \bm{\Bar{X}} = \frac{1}{K}\sum_{k=1}^{K} x_k$. Then, for any $\ \delta > 0$, with probability at least $\ 1-\delta$,
+    (Taken from Lemma 4 in \citep{NIPS2008_3495}) Let $\ \mathbf{X} = \{x_1, \dots, x_K\}$ be i.i.d. random variables in a ball $\mathcal{H}$ of radius $M$ centered around the origin in a Hilbert space. Denote their average by $\ \bm{\Bar{X}} = \frac{1}{K}\sum_{k=1}^{K} x_k$. Then, for any $\ \delta > 0$, with probability at least $\ 1-\delta$,
     \begin{align*}
         ||\bm{\Bar{X} - \E[\bm{\Bar{X}}]}|| \leq \frac{M}{\sqrt{K}}\left(1 + \sqrt{2\log 1/\delta}\right)
     \end{align*}

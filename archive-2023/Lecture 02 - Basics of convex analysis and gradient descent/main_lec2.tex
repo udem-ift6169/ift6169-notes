@@ -358,10 +358,10 @@ Let $A \in \mathbb{R}^{n \times m}$, $b \in \mathbb{R}^m$, $C$ a convex subset o
 \end{proof}
 The following example shows that convexity of sets is preserved under arbitrary intersections.
 \begin{eg}
-Let $I$ be an index set and let $\left\{C_i \right\}_{i \in I}$ be a family of convex subsets of $\mathbb{R}^n$. Then, the set $\cap\limits_{i \in I} C_i$ is a convex subset of $\mathbb{R}^n$.
+Let $I$ be an index set and let $\left\{C_i \right\}_{i \in I}$ be a family of convex subsets of $\mathbb{R}^n$. Then, the set $\bigcap_{i \in I} C_i$ is a convex subset of $\mathbb{R}^n$.
 \end{eg}
 \begin{proof}
-Let $x_1,x_2 \in \cap\limits_{i \in I} C_i$ and $\lambda \in [0,1]$. Then, for all $i \in I$, $x_1,x_2 \in C_i$, and hence $\lambda x_1+(1-\lambda)x_2 \in C_i$ (since $C_i$ is convex) and hence $\lambda x_1 +(1-\lambda)x_2 \in \cap\limits_{i \in I} C_i$. Therefore, $\cap\limits_{i \in I} C_i$ is a convex subset of $\mathbb{R}^n$.
+Let $x_1,x_2 \in \bigcap_{i \in I} C_i$ and $\lambda \in [0,1]$. Then, for all $i \in I$, $x_1,x_2 \in C_i$, and hence $\lambda x_1+(1-\lambda)x_2 \in C_i$ (since $C_i$ is convex) and hence $\lambda x_1 +(1-\lambda)x_2 \in \bigcap_{i \in I} C_i$. Therefore, $\bigcap_{i \in I} C_i$ is a convex subset of $\mathbb{R}^n$.
 \end{proof}
 \subsubsection{Convex functions}
 \label{subsubsec:convexAnalysis:background:convexSets}
@@ -644,7 +644,7 @@ $f(x_0)=\frac{1}{2}x_0^t Ax_0+b^tx_0+c=\frac{-1}{2}x_0^tb+b^tx_0+c=\frac{1}{2}b^
 &=x^tAx+b^tx+b^tx-x_0^tb\\
 &=2\left\{f(x)-f(x_0)\right\}
 \end{align*}
-Hence, $f(x) \ge f(x_0)$ for all $x \in \mathbb{R}^{n}$ and so $x_0 \in \text{argmin}\limits_{x \in \mathbb{R}^n} f(x)$, which is hence not empty.\\
+Hence, $f(x) \ge f(x_0)$ for all $x \in \mathbb{R}^{n}$ and so $x_0 \in \argmin_{x \in \mathbb{R}^n} f(x)$, which is hence not empty.\\
 
 We now prove the direction  of the equivalence.\\ But first, we recall from linear algebra the following statement : since $A$ is symmetric, $\text{ker}(A)=\left\{\text{range}(A)\right\}^\perp$.\\
 

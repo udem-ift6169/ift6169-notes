@@ -36,7 +36,7 @@ pdflatex main_lec6.tex
 pdflatex main_lec6.tex
 ```
 
-Any recent TeX Live or MacTeX works. Lectures 5 and 7 also need the `doublestroke` and `bbm` packages (`tlmgr install doublestroke bbm bbm-macros`), which a full MacTeX install already includes. Known LaTeX errors that remain in some lectures are tracked in [#8](../../issues/8).
+Any recent TeX Live or MacTeX works. Lectures 5 and 7 also need the `doublestroke` and `bbm` packages (`tlmgr install doublestroke bbm bbm-macros`), which a full MacTeX install already includes.
 
 ## Acknowledgements
 

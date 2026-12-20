@@ -449,7 +449,6 @@ where the momentum term is controlled with hyperparameter $\beta$.
 \\
 
 % In the following, we describe the approach of \citet{Gidel18NegMom}, which provides analysis of \textit{why} large, positive values of momentum are harmful in game optimization, while also providing evidence on how negative momentum (i.e negative values of $\beta$) can be helpful in certain types of zero-sum games.
-\\
 
 We begin by rewriting the momentum equation for use with simultaneous, 2-player gradient descent as follows:
 $$\vec{x}_{t+1} = \vec{x}_t - \eta\vec{v}(\vec{x}_t) + \beta(\vec{x}_t - \vec{x}_{t-1}), \quad \vec{x}_t = (\vec{\theta}_t, \vec{\phi}_t)$$
