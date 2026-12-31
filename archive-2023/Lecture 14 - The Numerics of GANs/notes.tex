@@ -174,7 +174,7 @@ Suppose that $g:X\rightarrow X$ is a contraction mapping with $c \in [0,1)$ and 
 \end{prop}
 % (Note, intuitively a fixed point is the element of a function's domain that is mapped to itself by this function.)
 
-\textbf{Proof of \Cref{prop:contruction_mappint}:} 
+\textbf{Proof of Proposition~\ref{prop:contruction_mappint}:} 
 
 We first prove $(a)$. Define the sequence $\{x_k\}_{k = 1}^\infty$ by $x^{k+1} = g(x^k)$, with $x_0$ arbitrary. Because $g$ is a contraction mapping,
 \begin{align}
@@ -239,7 +239,7 @@ The Jacobian of $F_\eta$ is given by $\nabla F_\eta(\btheta) = \mat{I} - \eta \n
 \begin{equation}
     \lambda (\nabla F_\eta (\btheta)) = 1 - \eta \lambda(\nabla \vec{v} (\btheta)),
 \end{equation}
-where $ \lambda(\nabla \vec{v} (\btheta))$ represents an eigenvalue of the Hessian of  $\mathcal{L}$, and $\lambda (\nabla F_\eta (\btheta))$ is the eigenvalue of the corresponding Jacobian. \Cref{prop:bertsekas} provides a local convergence result based on the spectral radius of the Jacobian of $F_\eta$.
+where $ \lambda(\nabla \vec{v} (\btheta))$ represents an eigenvalue of the Hessian of  $\mathcal{L}$, and $\lambda (\nabla F_\eta (\btheta))$ is the eigenvalue of the corresponding Jacobian. Proposition~\ref{prop:bertsekas} provides a local convergence result based on the spectral radius of the Jacobian of $F_\eta$.
 
 \begin{prop}[Prop. 4.4.1 Bertsekas \citep{Bertsekas/99}] \label{prop:bertsekas}
 If the spectral radius $\rho_{max} \triangleq \rho (\nabla F_\eta (\vec{\theta}^*)) < 1$, then, for $\vec{\theta}_0$ in a neighborhood of $\vec{\theta}^*$, the distance of $\vec{\theta}_t$ to the stationary point $\vec{\theta }^*$ converges at a linear rate of $\mathcal{O}\left(\left(\rho_{max} + \epsilon \right)^t\right)$, $\forall \epsilon > 0$.
@@ -252,11 +252,11 @@ To illustrate this, consider a quadratic loss $\mathcal{L}^{(\theta)}(\theta) = 
     \lambda(\nabla F_\eta (\theta)) &= 1-\eta \lambda(\nabla v(\theta)) \nonumber \\
     &= 1 -\eta h
 \end{align}
-Notably, in the case of quadratics, \Cref{prop:bertsekas} is a global convergence result. 
+Notably, in the case of quadratics, Proposition~\ref{prop:bertsekas} is a global convergence result. 
 \\
       
-\textbf{Proof outline of \Cref{prop:bertsekas}.} 
-Note that $\rho_{max} \triangleq \rho (\nabla F_\eta (\vec{\theta}^*)) < 1$ is the spectral radius at the solution $\theta^*$. To prove \Cref{prop:bertsekas}, we need to establish that spectral radius is the contraction constant for $F_\eta$ in a neighbourhood around the solution. To do so, we want to show that for any point in that neighbourhood, the spectral radius of the Jacobian at that point is within the unit circle, but we want to know the radius of that neighbourhood. To this end, \citet{Bertsekas/99} constructs an argument using a careful perturbation of the Jacobian, which will implicitly give us the radius of the neighbourhood. And if we start within this neighbourhood, we converge to the solution with the rate given in the proposition.
+\textbf{Proof outline of Proposition~\ref{prop:bertsekas}.} 
+Note that $\rho_{max} \triangleq \rho (\nabla F_\eta (\vec{\theta}^*)) < 1$ is the spectral radius at the solution $\theta^*$. To prove Proposition~\ref{prop:bertsekas}, we need to establish that spectral radius is the contraction constant for $F_\eta$ in a neighbourhood around the solution. To do so, we want to show that for any point in that neighbourhood, the spectral radius of the Jacobian at that point is within the unit circle, but we want to know the radius of that neighbourhood. To this end, \citet{Bertsekas/99} constructs an argument using a careful perturbation of the Jacobian, which will implicitly give us the radius of the neighbourhood. And if we start within this neighbourhood, we converge to the solution with the rate given in the proposition.
 
 Here is the constructed argument. Intuitively, the eigenvalues of a matrix are a continuous mapping of the values of the matrix in a sense. That is, if I perturb the values of the matrix a bit, the eigenvalues also change a bit.
 
@@ -382,7 +382,7 @@ Using this lemma for a zero of $\vec{v}$ (i.e., a fixed point of $F_\eta$ and th
 
 Summarizing the previous results, if we have a zero $(\vec{\phi^*},\vec{\theta^*})$ of $\vec{v}$ such that $\nabla_{\vec{\phi}}^2 \mathcal{L}^{(\Phi)}(\vec{\phi},\vec{\theta})$ is positive definite and $\nabla_{\vec{\theta}}^2 \mathcal{L}^{(\Theta)}(\vec{\phi},\vec{\theta})$ is negative definite, then $(\vec{\phi^*},\vec{\theta^*})$ is a local N.E. Now, in the gradient descent algorithm, we compute iterates $(\vec{\phi_{t+1}},\vec{\theta_{t+1}}) = (\vec{\phi_t},\vec{\theta_t}) - \eta \vec{v}(\vec{\phi_t},\vec{\theta_t})$. Proposition \ref{prop:bertsekas} gives us a convergence guarantee for the gradient descent algorithm. We understand that the convergence rate is dictated by the largest (absolute) eigenvalue. A fixed point signifies that we are in a local optimum. In order to ensure convergence to the local N.E. $(\vec{\phi^*},\vec{\theta^*})$, we must start in a particular neighbourhood $U$ of $(\vec{\phi^*},\vec{\theta^*})$. In other words, we might not get convergence to a local N.E. unless we have a good initial point $(\vec{\phi_0},\vec{\theta_0})$.\\
 
-Recall that $\nabla\vec{v}$ is not necessarily symmetric, and therefore the eigenvalues of $F_\eta$ and $\nabla\vec{v}$ are not necessarily real.  \citet{MeschederNG17a} uncover a sufficient and necessary condition for the conditions of \Cref{prop:bertsekas} to hold.
+Recall that $\nabla\vec{v}$ is not necessarily symmetric, and therefore the eigenvalues of $F_\eta$ and $\nabla\vec{v}$ are not necessarily real.  \citet{MeschederNG17a} uncover a sufficient and necessary condition for the conditions of Proposition~\ref{prop:bertsekas} to hold.
 
 \begin{lem}[Lemma 4 of Mescheder et al. 2017 \citep{MeschederNG17a}] Assume that $A \in \mathbb{R}^{d\times d}$ and let $h > 0$. If $\forall \lambda \in \sigma(A)$ (where $\sigma(A)$ denotes the spectrum of $A$) we have $Re(\lambda)<0$ then:
 \[
@@ -409,7 +409,7 @@ Since we need to ensure that the eigenvalues stay within the unit ball, we can t
 \\
 %So we have the problem that the eigenvalues have strong imaginary component, and so this causes strong rotations. In order to keep those eigenvalues in the unit circle (that is to have convergence guarantees) we are forced to use a very low, tiny learning rate (so long convergence). 
 
-To see what other objectives we could optimize, let's recall that we want to find Nash equilibria, but probably the least we can expect to do is to find local Nash equilibria. \Cref{cor:stationary-point} says that a sufficient condition for $(\bphi^*, \btheta^*)$ to be a local Nash equilibrium is if $\vecfield(\bphi^*, \btheta^*) = 0$ and $\nabla \vecfield(\bphi^*, \btheta^*)$ is positive-definite. To find a zero of $\vecfield$, a simple approach is just to have both players minimize the following.
+To see what other objectives we could optimize, let's recall that we want to find Nash equilibria, but probably the least we can expect to do is to find local Nash equilibria. Corollary~\ref{cor:stationary-point} says that a sufficient condition for $(\bphi^*, \btheta^*)$ to be a local Nash equilibrium is if $\vecfield(\bphi^*, \btheta^*) = 0$ and $\nabla \vecfield(\bphi^*, \btheta^*)$ is positive-definite. To find a zero of $\vecfield$, a simple approach is just to have both players minimize the following.
 \begin{align}\label{eq:norm-grad-optim}
     L(\vec{\phi}, \vec{\theta}) = \frac{1}{2}\|\vec{v}(\vec{\phi}, \vec{\theta})\|^2
 \end{align}
@@ -523,8 +523,8 @@ Figure \ref{fig:bilinearconv} shows an illustration of how negative momentum can
 \begin{figure}[h!]
     \centering
     \includegraphics[width=0.8\textwidth]{bilinearconv.png}
-    \label{fig:bilinearconv}
     \caption{An illustration of how various choices for gradient descent and momentum parameters lead to different outcomes of optimization.}
+    \label{fig:bilinearconv}
 \end{figure}
 
 
